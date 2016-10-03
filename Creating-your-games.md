@@ -118,5 +118,62 @@ Override `registerConfigNodes(HashMap<String, Object> nodes)` add your nodes to 
 	}
 `
 
+You configuration nodes go to be added like this: **minigames.{gamename}.{node}**
+
+###Getting your nodes
+
+Well, now you add your nodes to the config.yml file, now you can get the values:
+
+`getConfigNode(String node, Class<E> type)` Use this method to get configuration values, in node argument only put the string you put when register nodes (ex: win) and in type argument put the type of the value you wan't to get (ex: Integer.class) (Also the plugin go to return this node value **minigames.{gamename}.{node}**)
+
+`getStringNode(String node, String... replacers)` This is like the other method but like string shortcut and placeholder support, in argument one set the node you wan't to get (ex: win) and in second argument set the replaces (Or empty for don't use replacers):
+
+
+For make a replace when you need register string like this (_You have {points} points!_)
+
+And when your use the string config you can add this in replacers (_{points}:1_)
+
+Congrats now you can add configurable parts to your games!
+
 ##Database Stats API
+
+When you add new game it go to generate new table in your database, with the columns:
+* player
+* timesPlayed
+
+###Setup database columns
+
+Is similar to configuration API, override the method `registerDBStats(LinkedHashMap<String, String> stats)` and add the values to the `stats` argument, in key set the column name (ex: points) and in value set the sql type (ex: INT(10))
+
+> Note 1: Add all stats to first argument or the stats can't be pushed successfully
+
+> Note 2: All stats generate a configuration node for make translations when player use stats/top commands for generate that string in Upper-Lower case with spaces (ex: Times Played) register your name stats like this (ex: helloWorld mobsKilled) and not like this (ex: helloworld, mobskilled)
+
+##Other APIS
+
+I made other apis to make easier the game creation some of this functions you can find it in `mx.com.rodel.utils.Helper` and i think you can understand what is their function
+
+But i made others for more specific things:
+
+###Timer/Cooldown API
+
+This api is used in all games, you can check it opening WhackAMole in my test server i start making a cooldown in each game but i think all games need it
+
+For initialize timer (No start) make new local variable with the class constructor `mx.com.rodel.utils.TimerAPI` and in argument 1 set the time in milliseconds (ex: 1000 [1 second])
+
+Then use `start()` function to start the count
+
+Now you can use `getRemaining()` to get the remaining time in milliseconds
+
+And in your `loop()` minigame function you can check if the timer end with `isFinished()`
+
+If you need restart the cooldown execute again `start()` and if you need change the end time redefine again your variable
+
+But you probably need add information of the cooldown to players ingame, for this you can use `sendToAllClients(ItemStack item, int slot)` from Game class and `getItemTimer()` from TimerAPI class, this go to return a clock the name/amount of remaining time their name can be changed in config.yml (mbg.timer)
+
+> Note: Is recommended add it in loop
+
+
+
+
 
